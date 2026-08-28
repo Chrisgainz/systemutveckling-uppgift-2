@@ -1,7 +1,38 @@
 body {
+
+    display: flex;
+    flex-direction: column;
     background-color: lightblue;
 }
 
+header {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+main {
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
 h1 {
+
     color: darkblue;
+}
+
+#footerPic {
+
+    width: 100vw;
+    height: 300px;
+}
+
+#dukePic {
+
+    width: 50%;
+    height: auto;
 }

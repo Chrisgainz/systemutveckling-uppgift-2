@@ -1,10 +1,20 @@
 <?php
-$page_name = "Come get some!";
+
+$page_name = "Groups";
+
+require 'header.php';
+require 'functions.php';
+
+$groups = getMyGroups();
 ?>
 
-<?php require 'header.php'; ?>
+<main>
+    <h1><?= $page_name ?></h1>
 
+    <?php foreach ($groups as $group): ?>
+        <p><?= $group["name"] ?></p>
+    <?php endforeach; ?>
 
-
+</main>
 
 <?php require 'footer.php'; ?>
