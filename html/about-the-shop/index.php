@@ -1,9 +1,12 @@
-<html>
-    <head>
-        <title>About</title>
-    </head>
-    <body>
+<?php
+$page_name = "Come get some!";
+?>
+
+<?php require 'header.php'; ?>
+
         <h1>About
         </h1>
-    </body>
-</html>
+
+ <?php require 'footer.php'; ?>
+
+  
