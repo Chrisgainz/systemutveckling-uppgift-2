@@ -11,10 +11,13 @@ $groups = getMyGroups();
 <main>
     <h1><?= $page_name ?></h1>
 
-    <?php foreach ($groups as $group): ?>
-        <p><?= $group["name"] ?></p>
-    <?php endforeach; ?>
-
+    <ul>
+        <?php foreach ($groups as $group) : ?>
+            <li>
+                <a href="group.php?id=<?= $group['id'] ?>"><?= $group['name'] ?></a>
+            </li>
+        <?php endforeach; ?>
+    </ul>
 </main>
 
 <?php require 'footer.php'; ?>

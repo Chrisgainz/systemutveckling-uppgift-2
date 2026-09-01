@@ -9,11 +9,11 @@ function getMyGroups()
         ],
         [
             "id" => 2,
-            "name" => "Programmering"
+            "name" => "Programming"
         ],
         [
             "id" => 3,
-            "name" => "Musik"
+            "name" => "Music"
         ]
     ];
 }
