@@ -2,29 +2,29 @@
 $page_name = "Group";
 
 require 'header.php';
-require 'functions.php';
+require 'database.php';
 
-$groups = getMyGroups();
+
 
 $groupId = $_GET['id'] ?? null;
 
-$group = null;
+$sql = "SELECT id, group_name FROM groups WHERE id = :group_id";
 
-foreach ($groups as $item) {
-    if ($item['id'] == $groupId) {
-        $group = $item;
-        break;
-    }
-}
+$stmt = $pdo->prepare($sql);
+
+$stmt->execute([':group_id' => $groupId]);
+
+$group = $stmt->fetch();
+
 ?>
 
 <main>
 
 <?php if ($group) : ?>
 
-    <h1><?= $group['name'] ?></h1>
+    <h1><?= $group['group_name'] ?></h1>
 
-        <h2>Welcome to <?= $group['name'] ?></h2>
+        <h2>Welcome to <?= $group['group_name'] ?></h2>
 
     <?php else : ?>
         <h1>Group not found.</h1>
