@@ -1,10 +1,10 @@
 <?php
-$page_name = "Come get some!";
-?>
 
-<?php require 'header.php'; ?>
+session_start();
 
+session_unset();
 
+session_destroy();
 
-
-<?php require 'footer.php'; ?>
+header("Location: index.php");
+exit();
