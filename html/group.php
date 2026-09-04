@@ -93,6 +93,17 @@ if ($isCreator) {
     $applications = $stmt->fetchAll();
 } 
 
+$sql = "SELECT discussions.id, discussions.subject, users.username
+        FROM discussions
+        INNER JOIN users ON discussions.user_id = users.id
+        WHERE discussions.group_id = :group_id";
+
+$stmt = $pdo->prepare($sql);
+
+$stmt->execute([':group_id' => $groupId]);
+
+$discussions = $stmt->fetchAll();
+
 
 ?>
 
@@ -103,6 +114,27 @@ if ($isCreator) {
     <h1><?= $group['group_name'] ?></h1>
 
         <h2>Welcome to <?= $group['group_name'] ?></h2>
+
+        <a href="create-discussion.php?group_id=<?= $groupId ?>" class="button">Create Topic</a>
+
+  <h3>Topics</h3>
+
+    <?php if (count($discussions) > 0) : ?>
+        
+        <ul>
+            <?php foreach ($discussions as $discussion) : ?>
+                <li>
+                    <a href="discussion.php?id=<?= $discussion['id'] ?>"><?= $discussion['subject'] ?></a>
+                    by <?= $discussion['username'] ?>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+
+    <?php else : ?>
+        <p>No discussions yet.</p>
+    <?php endif; ?>
+
+
 
 <?php if ($isCreator) : ?>
 
