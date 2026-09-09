@@ -31,6 +31,28 @@ if (!$discussion) {
     exit("Topic not found.");
 }
 
+$userId = $_SESSION['user_id'];
+$groupId = $discussion['group_id'];
+
+$sql = "SELECT id 
+        FROM group_members 
+        WHERE group_id = :group_id 
+        AND user_id = :user_id";
+
+$stmt = $pdo->prepare($sql);
+
+$stmt->execute([
+    ':group_id' => $groupId,
+    ':user_id' => $userId
+]);
+
+$isMember = $stmt->fetch();
+
+if (!$isMember) {
+    header("Location: group.php?id=$groupId");
+    exit();
+}
+
 
 $sql = "SELECT posts.content, posts.created_at, users.username
         FROM posts 
@@ -72,6 +94,6 @@ require 'header.php';
         </form>
     </section>
 
-
+</main>
 
 <?php require 'footer.php'; ?>
