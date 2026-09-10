@@ -22,7 +22,7 @@ $stmt->execute();
 $groups = $stmt->fetchAll();
 ?>
 
-<main>
+<main class="all-groups-page">
 
     <h1><?= $page_name ?></h1>
 

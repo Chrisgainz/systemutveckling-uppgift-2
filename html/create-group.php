@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ?>
 
 
-<main>
+<main class="create-group-page">
     <h1><?= $page_name ?></h1>
 
     <form action="create-group.php" method="POST">

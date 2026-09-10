@@ -1,3 +1,8 @@
-     <img id="footerPic" src="/footer-pic.png" alt="Duke Nukem">
+     <footer>
+
+     <p>Gaming Den &copy; 2026</p>
+
+    </footer>
+
     </body>
 </html>

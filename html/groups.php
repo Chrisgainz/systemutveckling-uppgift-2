@@ -14,7 +14,7 @@ require 'functions.php';
 $groups = getMyGroups();
 ?>
 
-<main>
+<main class="my-groups-page">
     <h1><?= $page_name ?></h1>
 
     <ul>
