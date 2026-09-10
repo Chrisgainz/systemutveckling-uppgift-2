@@ -1,4 +1,3 @@
-
 <?php
 $page_name = "Register";
 
@@ -49,7 +48,7 @@ $stmt->execute([
 }
 ?>
 
-<main>
+<main class="register-page">
     <h1><?= $page_name ?></h1>
 
     <form  method="POST" action="register.php">
@@ -76,4 +75,4 @@ $stmt->execute([
 </main>
 
 
-<?php require 'footer.php'; ?>
+<?php require 'footer.php'; ?> 

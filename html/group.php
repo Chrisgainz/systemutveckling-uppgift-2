@@ -90,7 +90,7 @@ if (!$isMember && !$isCreator) {
      require 'header.php';
 ?>
 
-<main>
+<main class= "group-page">
 
 <h1><?= $group['group_name'] ?></h1>
 
@@ -157,13 +157,11 @@ require 'header.php';
  ?>
 
 
-<main> 
+<main class="group-page"> 
 
 <?php if  ($group) : ?>
 
     <h1><?= $group['group_name'] ?></h1>
-
-    <h2>Welcome to <?= $group['group_name'] ?>!</h2>
 
     <a href="create-discussion.php?group_id=<?= $groupId ?>" class="button">Create Topic</a>
 
@@ -175,14 +173,14 @@ require 'header.php';
             <?php foreach ($discussions as $discussion) : ?>
                 <li>
                     <a href="discussion.php?id=<?= $discussion['id'] ?>"><?= $discussion['subject'] ?></a>
-                    <span>by <?= $discussion['username'] ?></span>
+                    <span>by: <?= $discussion['username'] ?></span>
                 </li>
             <?php endforeach; ?>
         </ul>
 
         <?php else : ?>
 
-            <p>No topics yet.</p>
+            <p id="user-page-info">No topics yet.</p>
 
         <?php endif; ?>
 
@@ -196,8 +194,8 @@ require 'header.php';
                 <ul>
                     <?php foreach ($applications as $application) : ?>
                         <li>
-                            <?= $application['username'] ?>
-                            <form action="handle-application.php" method="POST" style="display:inline;">
+                            <span class="applicant-span">by:<?= $application['username'] ?></span>
+                            <form action="handle-application.php" method="POST" class="application-form">
                                 <input type="hidden" name="application_id" value="<?= $application['id'] ?>">
                                 <input type="hidden" name="group_id" value="<?= $groupId ?>">
                                 <button type="submit" name="action" value="approve">Approve</button>
