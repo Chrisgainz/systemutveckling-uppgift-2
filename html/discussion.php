@@ -101,7 +101,7 @@ $posts = $stmt->fetchAll();
 require 'header.php'; 
 ?>
 
-<main>
+<main class= "discussion-page">
 
     <h1><?= $discussion['subject'] ?></h1>
     <p>Made by: <?= $discussion['username'] ?></p>

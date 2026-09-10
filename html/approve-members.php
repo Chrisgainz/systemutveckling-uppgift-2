@@ -27,9 +27,9 @@ if ($action !== 'approve' && $action !== 'reject') {
 }
 
 $sql = "SELECT id 
-        FROM groups
-        WHERE id = :group_id
-        AND created_by = :user_id";
+        FROM group_members
+        WHERE group_id = :group_id
+        AND user_id = :user_id";
 
         $stmt = $pdo->prepare($sql);
 
@@ -38,9 +38,9 @@ $sql = "SELECT id
             ':user_id' => $userId
         ]);
 
-        $group = $stmt->fetch();
+        $member = $stmt->fetch();
         
-        if (!$group) {
+        if (!$member) {
             exit();
         }
 

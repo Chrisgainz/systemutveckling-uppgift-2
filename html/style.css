@@ -9,7 +9,7 @@ body {
     padding: 0;
     font-family: Arial, sans-serif;
     font-size: 20px;
-    
+
 }
 
 
@@ -61,7 +61,9 @@ nav a:hover {
 
 
 
-h1,p,span {
+h1,
+p,
+span {
 
     color: #00ff66;
 }
@@ -70,13 +72,13 @@ span {
 
     display: block;
     margin-top: 0.2rem;
-   
-   
+
+
 }
 
 .applicant-span {
 
-font-size: 22px;
+    font-size: 22px;
 
 }
 
@@ -87,7 +89,9 @@ font-size: 22px;
 .register-page,
 .my-groups-page,
 .create-group-page,
-.group-page {
+.group-page,
+.create-topic-page,
+.discussion-page {
 
     min-height: 80vh;
     padding: 2rem 1rem;
@@ -146,13 +150,26 @@ font-size: 22px;
 
 }
 
+.create-topic-page {
+
+    background-image: url("img/create-discussion-mobile.png");
+
+}
+
+.discussion-page {
+
+    background-image: url("img/discussions-page-mobile.png");
+
+}
+
 .my-groups-page h1,
 .all-groups-page h1,
 .create-group-page h1,
 .login-page h1,
 .register-page h1,
 .group-page h1,
-.group-page h3,
+.create-topic-page h1,
+.discussion-page h1,
 #user-page-info {
 
     width: 100%;
@@ -160,7 +177,7 @@ font-size: 22px;
     margin-bottom: 2rem;
     padding: 1rem;
     color: #00ff66;
-    background-color: rgba(0, 0, 0, 0.7);
+    background-color: rgba(17, 17, 17, 0.9);
     border: 4px double #00ff66;
     border-radius: 10px;
     text-transform: uppercase;
@@ -169,7 +186,9 @@ font-size: 22px;
 
 .create-group-page h1,
 .login-page h1,
-.register-page h1 {
+.register-page h1,
+.create-topic-page h1,
+.discussion-page h1 {
 
     max-width: 500px;
 
@@ -177,7 +196,7 @@ font-size: 22px;
 
 .group-page h3 {
 
-    margin-top: 120px;
+color: #00ff66;
 
 }
 
@@ -336,6 +355,12 @@ form textarea {
 
 }
 
+form textarea {
+
+    resize: vertical;
+
+}
+
 form input:focus,
 form textarea:focus {
 
@@ -388,6 +413,88 @@ form button:hover {
     font-size: 1rem;
 }
 
+.discussion-page > p {
+
+     width: 100%;
+    max-width: 700px;
+    margin: 0 0 2rem;
+    padding: 0.7rem;
+    background-color: rgba(0, 0, 0, 0.8);
+    border: 2px solid #00ff66;
+    border-radius: 6px;
+    font-weight: bold;
+
+}
+
+.discussion-page section {
+
+    width: 100%;
+     max-width: 700px;
+     margin-bottom: 2rem;
+     padding: 1.5rem;
+     background-color: rgba(0, 0, 0, 0.8);
+     border: 4px double #00ff66;
+     border-radius: 10px;
+
+}
+
+.discussion-page h2 {
+
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    color: #00ff66;
+    text-transform: uppercase;
+
+}
+
+.discussion-page .post {
+
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background-color: rgba(17, 17, 17, 0.9);
+    border: 2px solid #00ff66;
+    border-radius: 6px;
+    text-align: left;
+
+}
+
+.discussion-page .post:last-child {
+
+    margin-bottom: 0;
+
+}
+
+.discussion-page .post p {
+
+    margin: 0 0 0.8rem;
+    color: #00ff66;
+    line-height: 1.5;
+
+}
+
+.discussion-page .post small {
+
+    color: #00ff66;
+    opacity: 0.8;
+
+}
+
+.discussion-page form {
+
+margin: 0 auto;
+max-width: 600px;
+
+}
+
+.discussion-page textarea {
+
+min-height: 180px;
+resize: vertical;
+
+}
+
+
+
 
 
 
@@ -427,8 +534,8 @@ form button:hover {
 
     .all-groups-page {
 
-        padding: 4rem 3rem;
         background-image: url("img/groups-desktop.png");
+        padding: 4rem 3rem;
     }
 
 
@@ -444,11 +551,24 @@ form button:hover {
         padding: 4rem 3rem;
     }
 
-    .create-group-page {
+    .group-page {
 
         background-image: url("img/group-page-desktop.png");
         padding: 4rem 3rem;
     }
+
+    .create-topic-page {
+
+        background-image: url("img/create-discussion-desktop.png");
+        padding: 4rem 3rem;
+    }
+
+    .discussion-page {
+
+    background-image: url("img/discussions-page-mobile.png");
+    padding: 4rem 3rem;
+}
+
 
 
     header {
@@ -502,18 +622,26 @@ form button:hover {
         font-size: 1.1rem;
     }
 
-    .group-page h3 {
-
-        margin-top: 150px;
-
-    }
 
     .applicant-span {
 
-font-size: 26px;
-font-weight: bold;
+        font-size: 26px;
+        font-weight: bold;
 
-}
+    }
+
+    .discussion-page section {
+
+        max-width: 800px;
+        padding: 2rem;
+
+    }
+
+    .discussion-page .post {
+
+        padding: 1.5rem;
+
+    }
 
 
 }
