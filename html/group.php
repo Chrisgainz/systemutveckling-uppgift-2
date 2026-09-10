@@ -195,7 +195,7 @@ require 'header.php';
                     <?php foreach ($applications as $application) : ?>
                         <li>
                             <span class="applicant-span">by:<?= $application['username'] ?></span>
-                            <form action="handle-application.php" method="POST" class="application-form">
+                            <form action="approve-members.php" method="POST" class="application-form">
                                 <input type="hidden" name="application_id" value="<?= $application['id'] ?>">
                                 <input type="hidden" name="group_id" value="<?= $groupId ?>">
                                 <button type="submit" name="action" value="approve">Approve</button>
