@@ -4,12 +4,13 @@ services:
     restart: no
     volumes:
       - dbstore:/var/lib/mysql
+      - ./database.sql:/docker-entrypoint-initdb.d/database.sql
     environment:
       MYSQL_ROOT_PASSWORD: notSecureChangeMe
   site:
     depends_on:
       - db
-    image: php-fsu25d:local
+    build: .
     restart: no
     volumes:
       - ./html:/var/www/html
