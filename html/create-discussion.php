@@ -29,7 +29,8 @@ $stmt->execute([
 $isMember = $stmt->fetch();
 
 if (!$isMember) {
-    exit("You are not a member of this group.");
+   header("Location: group.php?id=$groupId");
+    exit();
 }
 
 
@@ -70,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 require 'header.php'; 
 ?>
 
-<main>
+<main class="create-topic-page">
 
     <h1><?= $page_name ?></h1>
 
@@ -80,10 +81,10 @@ require 'header.php';
         <label for="topic">Topic:</label>
         <input type="text" id="topic" class="input" name="topic" required>
 
-        <label for="content">Content:</label>
+        <label for="content">Text:</label>
         <textarea id="content" class="input" name="content" rows="8" required></textarea>
 
-        <button type="submit">Create Topic</button>
+        <button type="submit">Post</button>
 
     </form>
 

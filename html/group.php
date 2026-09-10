@@ -121,7 +121,7 @@ if (!$isMember && !$isCreator) {
 
 $applications = [];
 
-if ($isCreator) {
+if ($isMember) {
 
 
     $sql = "SELECT group_applications.id, users.username
@@ -173,19 +173,19 @@ require 'header.php';
             <?php foreach ($discussions as $discussion) : ?>
                 <li>
                     <a href="discussion.php?id=<?= $discussion['id'] ?>"><?= $discussion['subject'] ?></a>
-                    <span>by: <?= $discussion['username'] ?></span>
+                    <span>By: <?= $discussion['username'] ?></span>
                 </li>
             <?php endforeach; ?>
         </ul>
 
         <?php else : ?>
 
-            <p id="user-page-info">No topics yet.</p>
+            <p id="user-page-info">No topics yet</p>
 
         <?php endif; ?>
 
 
-        <?php if ($isCreator) : ?>
+        <?php if ($isMember) : ?>
 
             <h3>Pending Applications</h3>
 
@@ -194,7 +194,7 @@ require 'header.php';
                 <ul>
                     <?php foreach ($applications as $application) : ?>
                         <li>
-                            <span class="applicant-span">by:<?= $application['username'] ?></span>
+                            <span class="applicant-span">By: <?= $application['username'] ?></span>
                             <form action="approve-members.php" method="POST" class="application-form">
                                 <input type="hidden" name="application_id" value="<?= $application['id'] ?>">
                                 <input type="hidden" name="group_id" value="<?= $groupId ?>">
